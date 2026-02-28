@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorpresa River</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f0f0f,#5a0000,#0f0f0f);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* IMÁGENES DE ESQUINA */
+.corner{
+    position:fixed;
+    width:90px;
+    z-index:10;
+}
+
+.top-left{
+    top:15px;
+    left:15px;
+}
+
+.top-right{
+    top:15px;
+    right:15px;
+}
+
+/* CONTENIDO */
+.container{
+    padding:100px 20px 40px 20px;
+}
+
+h1{
+    font-size:30px;
+    color:#ff2e2e;
+    letter-spacing:1px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius:20px;
+    padding:35px;
+    margin-top:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    background: linear-gradient(45deg,#ff0000,#b30000);
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#mensajeFinal{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    font-weight:bold;
+    color:#ff3b3b;
+}
+
+/* FUEGO */
+.fire{
+    font-size:45px;
+    animation: fuego 0.8s infinite alternate;
+}
+
+@keyframes fuego{
+    from{ transform: scale(1); }
+    to{ transform: scale(1.2); }
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation: caer linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* MEME FINAL */
+.meme{
+    margin-top:80px;
+    padding:20px;
+}
+
+.meme-text{
+    font-style:italic;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.meme img{
+    width:100%;
+    max-width:400px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ESQUINAS -->
+<img src="homer.png" class="corner top-left">
+<img src="pelado.png" class="corner top-right">
+
+<div class="container">
+
+<h1>⚪🔴 River Plate ⚪🔴</h1>
+
+<div class="card">
+<h2>Para: Juan Jose Rizo</h2>
+<p>Tengo algo muy especial para vos...</p>
+
+<button onclick="mostrarSorpresa()">Descubrir sorpresa</button>
+
+<div id="mensajeFinal">
+<div class="fire">🔥🔥🔥</div>
+🎟️ ¡TENÉS UNA ENTRADA PARA IR AL MONUMENTAL! 🎟️
+<br><br>
+Nos vamos a la cancha juntos ❤️
+<div class="fire">🔥🔥🔥</div>
+</div>
+
+</div>
+
+<!-- MEME FINAL -->
+<div class="meme">
+<div class="meme-text">
+¿Por qué tan elegante, Homero?<br>
+pq nos vamos al Monumental ⚪🔴
+</div>
+
+<img src="homerr.png" alt="Homero elegante">
+</div>
+
+</div>
+
+<script>
+function mostrarSorpresa(){
+    document.getElementById("mensajeFinal").style.display = "block";
+    lanzarConfetti();
+}
+
+function lanzarConfetti(){
+    for(let i=0;i<100;i++){
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random()*100 + "vw";
+        conf.style.backgroundColor =
+            ["#ff0000","#ffffff","#ffd700"][Math.floor(Math.random()*3)];
+        conf.style.animationDuration = (Math.random()*2+2)+"s";
+        document.body.appendChild(conf);
+        setTimeout(()=>{ conf.remove(); },4000);
+    }
+}
+</script>
+
+</body>
+</html>
